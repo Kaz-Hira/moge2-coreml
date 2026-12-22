@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "moge2-coreml"
+version = "0.1.0"
+description = "Convert MoGe-2 monocular geometry models to Core ML with ANE optimizations and Swift post-processing"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    "torch",
+    "torchvision",
+    "coremltools",
+    "numpy",
+    "Pillow",
+    "moge @ git+https://github.com/microsoft/MoGe.git@b942f00bdc2a2a23ebb474fbe034d487e6dcceec",
+]
+
+[project.scripts]
+moge2-coreml = "moge2_coreml.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["moge2_coreml"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = [
+    "slow: tests that require downloading weights or heavy computation",
+]
+addopts = "-m 'not slow'"

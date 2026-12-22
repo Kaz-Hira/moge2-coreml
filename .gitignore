@@ -1,0 +1,9 @@
+_ref/
+__pycache__/
+.venv/
+*.mlpackage
+*.mlmodelc
+.build/
+data/
+runs/
+*.npz
